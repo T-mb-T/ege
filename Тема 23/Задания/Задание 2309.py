@@ -12,4 +12,4 @@ answer = ...
 
 from tests.conftest import result_register
 if answer is not Ellipsis:
-    print(result_register(10, 1008, answer, 'cfcd208495d565ef66e7dff9f98764da'))
+    print(result_register(23, 2309, answer, '7d4ba7006351436c35e283b0be8ff56c'))

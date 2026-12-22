@@ -1,8 +1,13 @@
-def f(x, y, k1):
-    if x == y:
-        return k1 == 1
-    if x > y:
-        return 0
-    return f(x + 1, y, k1) + f(x + 2, y, k1) + f(x * 2, y, k1 + 1) + f(x * 3, y, k1 + 1)
+from ipaddress import ip_network
+'''
+net - Подсеть
+'''
 
-print(f(1, 10, 0))
+a = 0
+for i in range(33):
+    net = ip_network(f"169.25.132.59/{i}", False)
+    if f"{net.network_address:b}".count("1") == 32 - i:
+        for ip in net:
+            if f"{ip:b}".count("1") == 11:
+                a += 1
+print(a)
